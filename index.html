@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ŽEKS 021 — Gips karton, moleraj i fasade, Novi Sad</title>
+<meta name="description" content="ŽEKS 021 — izrada gips karton konstrukcija, moleraj, fasade i dekorativne tehnike na zidu. Novi Sad i okolina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plaster:#EDEAE2;
+    --plaster-2:#E1DBCE;
+    --charcoal:#221F1A;
+    --graphite:#38352C;
+    --concrete:#847E70;
+    --steel:#C6C0B0;
+    --chalk-blue:#1F4E79;
+    --chalk-blue-l:#3B7CB0;
+    --mortar:#C15B2A;
+    --mortar-l:#D97A46;
+    --white:#FAF8F3;
+
+    --f-display:'Bebas Neue', sans-serif;
+    --f-head:'Oswald', sans-serif;
+    --f-body:'Work Sans', sans-serif;
+    --f-mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--plaster);
+    color:var(--charcoal);
+    font-family:var(--f-body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:2000;
+    opacity:.035;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block;max-width:100%;}
+  .container{width:min(1180px, 90%);margin:0 auto;}
+  .mono{font-family:var(--f-mono);}
+  ::selection{background:var(--mortar);color:var(--white);}
+  :focus-visible{outline:2px solid var(--chalk-blue);outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 5%;
+    background:rgba(237,234,226,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(34,31,26,.08);
+    transition:padding .3s ease;
+  }
+  header.nav.scrolled{padding:14px 5%;}
+  .logo{
+    font-family:var(--f-display);
+    font-size:28px;
+    letter-spacing:.5px;
+    display:flex; align-items:baseline; gap:6px;
+  }
+  .logo span{color:var(--mortar);}
+  nav.links{display:flex; gap:34px;}
+  nav.links a{
+    font-family:var(--f-head);
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:500;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute; left:0; bottom:0; height:2px; width:0;
+    background:var(--chalk-blue);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:var(--f-head); font-size:13px; letter-spacing:1px; text-transform:uppercase;
+    font-weight:600; background:var(--charcoal); color:var(--white);
+    padding:11px 22px; border-radius:2px;
+  }
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-toggle span{width:24px; height:2px; background:var(--charcoal);}
+
+  @media(max-width:860px){
+    nav.links{
+      position:fixed; top:0; right:-100%; height:100vh; width:min(320px,80%);
+      background:var(--white); flex-direction:column; padding:100px 40px; gap:28px;
+      box-shadow:-10px 0 40px rgba(0,0,0,.15); transition:right .35s ease;
+    }
+    nav.links.open{right:0;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:flex;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:140px 5% 80px;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(31,78,121,.08), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(193,91,42,.08), transparent 40%),
+      var(--plaster);
+    overflow:hidden;
+  }
+  .hero-eyebrow{
+    font-family:var(--f-mono); font-size:13px; letter-spacing:3px;
+    color:var(--concrete); text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{content:"";width:26px;height:1px;background:var(--mortar);}
+  .hero h1{
+    font-family:var(--f-display);
+    font-size:clamp(58px, 11vw, 148px);
+    line-height:.92;
+    letter-spacing:.5px;
+    max-width:15ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--chalk-blue);
+  }
+  .hero-sub{
+    font-family:var(--f-body); font-weight:300; font-size:clamp(16px,2vw,20px);
+    color:var(--graphite); max-width:46ch; margin:26px 0 40px;
+  }
+  .hero-cta{display:flex; gap:18px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--f-head); font-size:14px; letter-spacing:1px; text-transform:uppercase;
+    font-weight:600; padding:16px 30px; border-radius:2px; display:inline-block;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{background:var(--mortar); color:var(--white);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(193,91,42,.35);}
+  .btn-ghost{border:1.5px solid var(--charcoal); color:var(--charcoal);}
+  .btn-ghost:hover{background:var(--charcoal); color:var(--white);}
+
+  .chalk-svg{
+    position:absolute; inset:0; width:100%; height:100%;
+    pointer-events:none;
+  }
+  .chalk-path{
+    fill:none; stroke:var(--chalk-blue); stroke-width:2;
+    vector-effect:non-scaling-stroke;
+    opacity:.55;
+  }
+  .chalk-dot{
+    fill:var(--mortar); opacity:0;
+    animation:dotpop .3s ease 2.1s forwards;
+  }
+  @keyframes dotpop{ to{ opacity:1; } }
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:5%;
+    font-family:var(--f-mono); font-size:11px; letter-spacing:2px;
+    color:var(--concrete); display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:var(--concrete); position:relative; overflow:hidden;}
+  .scroll-cue .line::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--mortar);animation:travel 1.8s ease infinite;}
+  @keyframes travel{ to{top:100%;} }
+
+  /* ---------- STATS BAR ---------- */
+  .stats-bar{
+    background:var(--charcoal); color:var(--white);
+    padding:46px 5%;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .stat b{
+    font-family:var(--f-display); font-size:44px; color:var(--mortar-l); display:block; letter-spacing:.5px;
+  }
+  .stat span{font-family:var(--f-mono); font-size:12px; letter-spacing:1px; color:var(--steel); text-transform:uppercase;}
+  @media(max-width:700px){.stats-bar{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{padding:120px 5% 50px; max-width:1180px; margin:0 auto;}
+  .tag{
+    font-family:var(--f-mono); font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--mortar); display:inline-flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .tag::before{content:"";width:22px;height:1px;background:var(--mortar);}
+  .section-head h2{
+    font-family:var(--f-head); font-weight:600; font-size:clamp(30px,4.4vw,52px);
+    letter-spacing:-.5px; max-width:16ch; color:var(--charcoal);
+  }
+  .section-head p{
+    font-family:var(--f-body); font-weight:300; color:var(--graphite);
+    max-width:56ch; margin-top:18px; font-size:17px;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    padding:0 5% 130px; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(2,1fr); gap:2px;
+    background:var(--steel);
+    border:1px solid var(--steel);
+  }
+  .service-card{
+    background:var(--white); padding:44px 38px; position:relative;
+    transition:background .3s ease;
+  }
+  .service-card:hover{background:var(--plaster-2);}
+  .service-code{
+    font-family:var(--f-mono); font-size:12px; color:var(--concrete); letter-spacing:1px;
+    display:flex; justify-content:space-between; margin-bottom:26px;
+  }
+  .service-card h3{
+    font-family:var(--f-head); font-size:26px; font-weight:600; margin-bottom:14px;
+  }
+  .service-card p{color:var(--graphite); font-size:15.5px; font-weight:300; max-width:42ch;}
+  .service-card ul{margin-top:18px; display:flex; flex-direction:column; gap:8px;}
+  .service-card li{
+    font-size:13.5px; color:var(--graphite); padding-left:16px; position:relative;
+  }
+  .service-card li::before{
+    content:""; position:absolute; left:0; top:7px; width:7px; height:1.5px; background:var(--chalk-blue);
+  }
+  @media(max-width:760px){.services-grid{grid-template-columns:1fr;}}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--charcoal); color:var(--white); padding-bottom:110px;}
+  .process .section-head h2{color:var(--white);}
+  .process .section-head p{color:var(--steel);}
+  .process .tag{color:var(--mortar-l);}
+  .process .tag::before{background:var(--mortar-l);}
+
+  .timeline{
+    padding:20px 5% 0; max-width:1180px; margin:0 auto; position:relative;
+  }
+  .timeline-line{
+    position:absolute; left:5%; right:5%; top:38px; height:1px; background:var(--graphite);
+  }
+  .timeline-line-fill{
+    position:absolute; left:0; top:0; height:1px; width:0; background:var(--mortar-l);
+    transition:width 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .timeline-track{
+    display:grid; grid-template-columns:repeat(6,1fr); gap:20px; position:relative;
+  }
+  .t-step{padding-top:64px; position:relative;}
+  .t-dot{
+    position:absolute; top:30px; left:0; width:17px; height:17px; border-radius:50%;
+    background:var(--charcoal); border:2px solid var(--graphite);
+    transition:border-color .4s ease, background .4s ease;
+  }
+  .t-step.in .t-dot{border-color:var(--mortar-l); background:var(--mortar-l);}
+  .t-num{font-family:var(--f-mono); font-size:12px; color:var(--concrete); margin-bottom:10px; display:block;}
+  .t-step h4{font-family:var(--f-head); font-size:18px; font-weight:600; margin-bottom:8px;}
+  .t-step p{font-size:13.5px; color:var(--steel); font-weight:300;}
+  @media(max-width:900px){
+    .timeline-track{grid-template-columns:1fr; gap:38px;}
+    .timeline-line{display:none;}
+    .t-step{padding-top:0; padding-left:36px;}
+    .t-dot{top:4px; left:0;}
+  }
+
+  /* ---------- GALLERY / TEXTURES ---------- */
+  .gallery-grid{
+    padding:0 5% 130px; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  }
+  .swatch{
+    aspect-ratio:3/4; border-radius:3px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-end; padding:20px;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);
+  }
+  .swatch::after{
+    content:""; position:absolute; inset:0; opacity:.5; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .swatch .label{position:relative; z-index:1;}
+  .swatch .label b{font-family:var(--f-head); font-size:16px; font-weight:600; display:block; color:var(--white);}
+  .swatch .label span{font-family:var(--f-mono); font-size:11px; letter-spacing:1px; color:rgba(255,255,255,.75);}
+  .s1{background:linear-gradient(155deg,#D8D2C3,#B9AF98);}
+  .s2{background:linear-gradient(155deg,#8B8579,#5A564A);}
+  .s3{background:linear-gradient(155deg,#1F4E79,#0F2E48);}
+  .s4{background:linear-gradient(155deg,#C15B2A,#7C3A18);}
+  @media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- WHY / TESTIMONIALS ---------- */
+  .why{padding:0 5% 130px; max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .why-copy h2{font-family:var(--f-head); font-weight:600; font-size:clamp(28px,3.6vw,40px); margin-bottom:20px; max-width:14ch;}
+  .why-copy p{font-weight:300; color:var(--graphite); max-width:48ch; margin-bottom:18px;}
+  .why-list{margin-top:26px; display:flex; flex-direction:column; gap:16px;}
+  .why-list li{
+    display:flex; gap:14px; align-items:flex-start; font-size:15px; color:var(--graphite);
+  }
+  .why-list b{font-family:var(--f-mono); color:var(--chalk-blue); font-size:13px; margin-top:2px;}
+
+  .testimonials{display:flex; flex-direction:column; gap:26px;}
+  .quote{
+    background:var(--white); border-left:3px solid var(--mortar); padding:26px 28px; border-radius:0 3px 3px 0;
+  }
+  .quote p{font-weight:300; font-size:15.5px; color:var(--graphite); font-style:italic;}
+  .quote footer{margin-top:14px; font-family:var(--f-mono); font-size:12px; color:var(--concrete);}
+  @media(max-width:860px){.why{grid-template-columns:1fr;}}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--plaster-2); padding:0 0 0;}
+  .contact-wrap{
+    max-width:1180px; margin:0 auto; padding:120px 5% 120px;
+    display:grid; grid-template-columns:.9fr 1.1fr; gap:60px;
+  }
+  .contact-info h2{font-family:var(--f-head); font-weight:600; font-size:clamp(30px,4vw,46px); max-width:12ch; margin-bottom:20px;}
+  .contact-info p{font-weight:300; color:var(--graphite); max-width:40ch; margin-bottom:30px;}
+  .contact-detail{display:flex; flex-direction:column; gap:14px; font-family:var(--f-mono); font-size:14px;}
+  .contact-detail a{border-bottom:1px solid transparent;}
+  .contact-detail a:hover{border-color:var(--charcoal);}
+
+  .contact-panel{
+    background:var(--white); padding:44px 40px; border-radius:3px;
+    box-shadow:0 20px 50px rgba(34,31,26,.06);
+  }
+  .order-tag{font-family:var(--f-mono); font-size:11px; letter-spacing:2px; color:var(--concrete); text-transform:uppercase; margin-bottom:26px; display:block;}
+  .contact-steps{display:flex; flex-direction:column; gap:26px; margin-bottom:36px;}
+  .contact-steps li{display:flex; gap:18px; align-items:flex-start;}
+  .contact-steps b{
+    font-family:var(--f-mono); font-size:13px; color:var(--mortar); margin-top:3px; flex-shrink:0;
+  }
+  .contact-steps h5{font-family:var(--f-head); font-size:17px; font-weight:600; margin-bottom:4px;}
+  .contact-steps p{font-size:14px; font-weight:300; color:var(--graphite); max-width:38ch;}
+  .contact-actions{display:flex; gap:16px; flex-wrap:wrap; border-top:1px solid var(--plaster-2); padding-top:30px;}
+  @media(max-width:860px){.contact-wrap{grid-template-columns:1fr;}}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{
+    background:var(--charcoal); color:var(--steel); padding:60px 5% 30px;
+  }
+  .footer-top{
+    max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:40px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .footer-logo{font-family:var(--f-display); font-size:26px; color:var(--white);}
+  .footer-logo span{color:var(--mortar-l);}
+  .footer-cols{display:flex; gap:70px; flex-wrap:wrap;}
+  .footer-col h5{font-family:var(--f-mono); font-size:12px; letter-spacing:1.5px; color:var(--concrete); text-transform:uppercase; margin-bottom:14px;}
+  .footer-col a, .footer-col p{display:block; font-size:14px; margin-bottom:9px; color:var(--steel); font-weight:300;}
+  .footer-bottom{
+    max-width:1180px; margin:0 auto; padding-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:var(--f-mono); font-size:11.5px; color:var(--concrete);
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <a href="#" class="logo">ŽEKS<span>021</span></a>
+  <nav class="links" id="navLinks">
+    <a href="#usluge">Usluge</a>
+    <a href="#proces">Proces</a>
+    <a href="#radovi">Radovi</a>
+    <a href="#onama">O nama</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a href="#kontakt" class="nav-cta">Zatraži ponudu</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Meni"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+
+  <section class="hero">
+    <svg class="chalk-svg" id="chalkSvg" aria-hidden="true">
+      <path class="chalk-path" id="chalkPath" />
+      <circle class="chalk-dot" id="chalkDot1" r="5"/>
+      <circle class="chalk-dot" id="chalkDot2" r="5"/>
+    </svg>
+    <p class="hero-eyebrow">GIPS · MOLERAJ · FASADE · NOVI SAD, RS</p>
+    <h1>PRAVA LINIJA.<br><em>SVAKI PUT.</em></h1>
+    <p class="hero-sub">ŽEKS 021 izvodi gips karton konstrukcije, moleraj, fasade i dekorativne tehnike na zidu — od prvog merenja do poslednjeg sloja. Ravno, čisto, na vreme.</p>
+    <div class="hero-cta">
+      <a href="#kontakt" class="btn btn-primary">Zatraži ponudu</a>
+      <a href="#radovi" class="btn btn-ghost">Pogledaj radove</a>
+    </div>
+    <div class="scroll-cue"><span class="line"></span>SKROLUJ</div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="stat"><b>12+</b><span>Godina na terenu</span></div>
+    <div class="stat"><b>400+</b><span>Završenih objekata</span></div>
+    <div class="stat"><b>021</b><span>Novi Sad i okolina</span></div>
+    <div class="stat"><b>5 god.</b><span>Garancija na rad</span></div>
+  </section>
+
+  <section id="usluge">
+    <div class="section-head reveal">
+      <span class="tag">Usluge</span>
+      <h2>Četiri zanata, jedna ekipa.</h2>
+      <p>Ne pozivamo tri različite firme za jedan stan. Konstrukcija, glet, boja i fasada rade se pod istim radnim nalogom, bez čekanja između faza.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-code"><span>RN-GK</span><span>01</span></div>
+        <h3>Gips karton</h3>
+        <p>Pregradni zidovi, spušteni plafoni, niše i kutije za rasvetu, zvučna i toplotna izolacija u konstrukciji.</p>
+        <ul>
+          <li>Jednostruka i dvostruka metalna konstrukcija</li>
+          <li>Spušteni plafoni sa skrivenom i indirektnom rasvetom</li>
+          <li>Vodootporne ploče za kupatila i kuhinje</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-code"><span>RN-ML</span><span>02</span></div>
+        <h3>Moleraj</h3>
+        <p>Gletovanje zidova i plafona do glatke, ravne površine, zatim bojenje disperzivnim i silikatnim bojama.</p>
+        <ul>
+          <li>Fino gletovanje i bandažiranje spojeva</li>
+          <li>Bojenje u jednom ili više tonova, ivičenje</li>
+          <li>Sanacija vlage i pukotina pre bojenja</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-code"><span>RN-FS</span><span>03</span></div>
+        <h3>Fasade</h3>
+        <p>Termoizolacione i demit fasade, od postavljanja stiropora ili kamene vune do završnog dekorativnog maltera.</p>
+        <ul>
+          <li>Termoizolacija fasadnim pločama</li>
+          <li>Mineralni i akrilni završni malteri</li>
+          <li>Fasadne profilacije i venci</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-code"><span>RN-DK</span><span>04</span></div>
+        <h3>Dekorativne tehnike</h3>
+        <p>Tehnike koje zidu daju karakter — od glatkog betonskog izgleda do venecijaner maltera i mikrocementa.</p>
+        <ul>
+          <li>Venecijaner malter i štuko</li>
+          <li>Beton efekat i mikrocement</li>
+          <li>Teksturisani i reljefni premazi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="proces" class="process">
+    <div class="section-head reveal">
+      <span class="tag">Proces</span>
+      <h2>Šest koraka od poziva do primopredaje.</h2>
+      <p>Isti redosled na svakom objektu, bez preskakanja faza — zato zid ostaje ravan i posle prve zime.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-line"><div class="timeline-line-fill" id="tlFill"></div></div>
+      <div class="timeline-track" id="tlTrack">
+        <div class="t-step"><div class="t-dot"></div><span class="t-num">01</span><h4>Izlazak na teren</h4><p>Merenje, procena stanja podloge i izrada ponude u roku od 48h.</p></div>
+        <div class="t-step"><div class="t-dot"></div><span class="t-num">02</span><h4>Priprema podloge</h4><p>Čišćenje, penetracija i sanacija vlage ili starih pukotina.</p></div>
+        <div class="t-step"><div class="t-dot"></div><span class="t-num">03</span><h4>Konstrukcija</h4><p>Montaža metalne podkonstrukcije i gips karton ploča ili izolacije fasade.</p></div>
+        <div class="t-step"><div class="t-dot"></div><span class="t-num">04</span><h4>Gletovanje</h4><p>Bandažiranje spojeva, fino gletovanje i brušenje do ravne površine.</p></div>
+        <div class="t-step"><div class="t-dot"></div><span class="t-num">05</span><h4>Završni sloj</h4><p>Boja, tekstura ili dekorativni malter po dogovorenom uzorku.</p></div>
+        <div class="t-step"><div class="t-dot"></div><span class="t-num">06</span><h4>Primopredaja</h4><p>Zajednički pregled, čišćenje prostora i pisana garancija na rad.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="radovi">
+    <div class="section-head reveal">
+      <span class="tag">Radovi</span>
+      <h2>Teksture koje radimo najčešće.</h2>
+      <p>Svaka površina ima svoju recepturu — debljinu sloja, alat i vreme sušenja. Ovo su četiri koje tražimo najviše.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="swatch reveal s1"><div class="label"><b>Fina žbuka</b><span>Zrno 1mm · glatka</span></div></div>
+      <div class="swatch reveal s2"><div class="label"><b>Beton efekat</b><span>Mikrocement · mat</span></div></div>
+      <div class="swatch reveal s3"><div class="label"><b>Venecijaner</b><span>2–3 sloja · sjaj</span></div></div>
+      <div class="swatch reveal s4"><div class="label"><b>Fasadni malter</b><span>Mineralni · zrno 2mm</span></div></div>
+    </div>
+  </section>
+
+  <section id="onama" class="why">
+    <div class="why-copy reveal">
+      <span class="tag">O nama</span>
+      <h2>Ekipa koja ostaje posle radova.</h2>
+      <p>ŽEKS 021 je mala, stalna ekipa majstora iz Novog Sada — bez podizvođača i bez menjanja lica na gradilištu usred posla.</p>
+      <ul class="why-list">
+        <li><b>→</b> Fiksna cena posle izlaska na teren, bez naknadnih iznenađenja.</li>
+        <li><b>→</b> Pisana garancija na svaki izveden rad, do pet godina.</li>
+        <li><b>→</b> Zaštita nameštaja i podova pre početka svake faze.</li>
+        <li><b>→</b> Jedan kontakt telefon od ponude do primopredaje.</li>
+      </ul>
+    </div>
+    <div class="testimonials reveal">
+      <div class="quote">
+        <p>Radili su nam gips karton plafon i moleraj u celom stanu. Rok je ispoštovan do dana, a zid je ostao potpuno ravan.</p>
+        <footer>— Milica R., Novi Sad, stan 64m²</footer>
+      </div>
+      <div class="quote">
+        <p>Fasada je izvedena pre dve zime i još uvek izgleda kao prvog dana. Preporučujem zbog urednosti i preciznosti.</p>
+        <footer>— Dragan V., porodična kuća, Petrovaradin</footer>
+      </div>
+      <div class="quote">
+        <p>Uradili su nam beton efekat u dnevnoj sobi po uzorku koji smo poslali. Tačno onaj ton koji smo zamislili.</p>
+        <footer>— Nikolina S., stan, Liman</footer>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact">
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <span class="tag">Kontakt</span>
+        <h2>Zatraži ponudu za svoj objekat.</h2>
+        <p>Pošaljite osnovne podatke — javljamo se u roku od 24h da dogovorimo izlazak na teren i besplatno merenje.</p>
+        <div class="contact-detail">
+          <a href="tel:+381600000021">+381 60 000 00 21</a>
+          <a href="mailto:info@zeks021.rs">info@zeks021.rs</a>
+          <span>Novi Sad, Vojvodina · rad na terenu 021</span>
+          <span>Pon–Sub, 07–17h</span>
+        </div>
+      </div>
+      <div class="contact-panel reveal">
+        <span class="order-tag">Šta sledi posle poziva</span>
+        <ul class="contact-steps">
+          <li><b>01</b><div><h5>Javljamo se u roku od 24h</h5><p>Dogovaramo termin koji vama odgovara, bez čekanja u redu.</p></div></li>
+          <li><b>02</b><div><h5>Besplatan izlazak na teren</h5><p>Merimo prostor i procenjujemo stanje podloge na licu mesta.</p></div></li>
+          <li><b>03</b><div><h5>Fiksna pisana ponuda</h5><p>Cena je definisana pre početka radova, bez naknadnih iznenađenja.</p></div></li>
+        </ul>
+        <div class="contact-actions">
+          <a href="tel:+381600000021" class="btn btn-primary">Pozovi odmah</a>
+          <a href="mailto:info@zeks021.rs" class="btn btn-ghost">Pošalji email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="footer-top">
+    <div class="footer-logo">ŽEKS<span>021</span></div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h5>Usluge</h5>
+        <a href="#usluge">Gips karton</a>
+        <a href="#usluge">Moleraj</a>
+        <a href="#usluge">Fasade</a>
+        <a href="#usluge">Dekorativne tehnike</a>
+      </div>
+      <div class="footer-col">
+        <h5>Firma</h5>
+        <a href="#onama">O nama</a>
+        <a href="#radovi">Radovi</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <div class="footer-col">
+        <h5>Kontakt</h5>
+        <p>+381 60 000 00 21</p>
+        <p>info@zeks021.rs</p>
+        <p>Novi Sad, 021</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> ŽEKS 021. Sva prava zadržana.</span>
+    <span>PIB / MB na zahtevu · Zanatske usluge</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // chalk line — drawn from real hero dimensions so it never distorts
+  const heroEl = document.querySelector('.hero');
+  const chalkSvg = document.getElementById('chalkSvg');
+  const chalkPath = document.getElementById('chalkPath');
+  const dot1 = document.getElementById('chalkDot1');
+  const dot2 = document.getElementById('chalkDot2');
+  let chalkDrawn = false;
+
+  function layoutChalkLine(){
+    const w = heroEl.clientWidth;
+    const h = heroEl.clientHeight;
+    chalkSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+    const y1 = h * 0.92;
+    const y2 = h * 0.70;
+    const x1 = -20;
+    const x2 = w * 0.22;
+    const x3 = w * 0.46;
+    const x4 = w + 20;
+
+    chalkPath.setAttribute('d', `M ${x1} ${y1} L ${x2} ${y1} L ${x3} ${y2} L ${x4} ${y2}`);
+    dot1.setAttribute('cx', x2); dot1.setAttribute('cy', y1);
+    dot2.setAttribute('cx', x3); dot2.setAttribute('cy', y2);
+
+    const len = chalkPath.getTotalLength();
+    chalkPath.style.transition = 'none';
+    chalkPath.style.strokeDasharray = len;
+    chalkPath.style.strokeDashoffset = chalkDrawn ? 0 : len;
+  }
+
+  function snapChalkLine(){
+    const len = chalkPath.getTotalLength();
+    chalkPath.style.strokeDasharray = len;
+    requestAnimationFrame(() => {
+      chalkPath.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1) .3s';
+      chalkPath.style.strokeDashoffset = 0;
+      chalkDrawn = true;
+    });
+  }
+
+  layoutChalkLine();
+  requestAnimationFrame(snapChalkLine);
+
+  let resizeT;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(layoutChalkLine, 150);
+  });
+
+  // nav scroll state
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  }, {passive:true});
+
+  // mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // timeline snap
+  const tlTrack = document.getElementById('tlTrack');
+  const tlFill = document.getElementById('tlFill');
+  const steps = document.querySelectorAll('.t-step');
+  const tlObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        steps.forEach((s,i) => setTimeout(() => s.classList.add('in'), i*160));
+        tlFill.style.width = '100%';
+        tlObserver.disconnect();
+      }
+    });
+  }, {threshold:.2});
+  tlObserver.observe(tlTrack);
+</script>
+
+</body>
+</html>
